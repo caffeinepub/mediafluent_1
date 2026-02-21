@@ -1,0 +1,271 @@
+{
+  "kind": "build_request",
+  "title": "Build MEDIAFLUENT digital services business website",
+  "projectName": "MEDIAFLUENT",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create homepage hero section with headline 'Grow Your Revenue. Protect Your Content. Scale Your Success.', subheadline 'We help YouTubers, content creators & businesses increase revenue and resolve Content ID claims professionally.', and two CTA buttons labeled 'Start Now' and 'Get Free Consultation'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Bold headline: \"Grow Your Revenue. Protect Your Content. Scale Your Success.\"",
+          "Subheadline: We help YouTubers, content creators & businesses increase revenue and resolve Content ID claims professionally.",
+          "Call To Action Buttons: - Start Now - Get Free Consultation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section displays headline exactly as specified",
+        "Subheadline appears below headline",
+        "Two CTA buttons are prominently displayed",
+        "Buttons are clickable and visually distinct"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement dark theme with gold accent colors throughout the website for a premium, professional appearance",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Dark + Gold premium color theme"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dark background colors applied to main sections",
+        "Gold accent color used for highlights, buttons, and important elements",
+        "Color scheme is consistent across all pages",
+        "Text contrast meets accessibility standards"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create Services section displaying two service categories: 'Revenue Increasing Work' with bullet points (YouTube revenue optimization, Monetization approval help, SEO & growth strategy, Channel audit, CPM & RPM boosting strategy) and 'Content ID Claim Work' with bullet points (Content ID removal, Copyright claim dispute help, Copyright strike guidance, Monetization recovery, Fair use consultation)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "1. Revenue Increasing Work - YouTube revenue optimization - Monetization approval help - SEO & growth strategy - Channel audit - CPM & RPM boosting strategy",
+          "2. Content ID Claim Work - Content ID removal - Copyright claim dispute help - Copyright strike guidance - Monetization recovery - Fair use consultation"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Services section displays both service categories",
+        "All five bullet points appear under Revenue Increasing Work",
+        "All five bullet points appear under Content ID Claim Work",
+        "Services are presented in a visually organized layout"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build lead collection form that captures Name, Phone, Email, and Channel Link fields with proper validation",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Collect client details (Name, Phone, Email, Channel Link)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes all four required fields: Name, Phone, Email, Channel Link",
+        "Form validates email format",
+        "Form validates phone number format",
+        "Form submission stores data in backend",
+        "User receives feedback on successful submission"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement payment integration that displays confirmation message 'Thank you for your payment. Our team will contact you shortly.' after successful payment",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "After payment, show confirmation message: \"Thank you for your payment. Our team will contact you shortly.\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "Payment flow is integrated into the website",
+        "After successful payment, confirmation message displays exactly as specified",
+        "Payment status is tracked in backend",
+        "User cannot proceed without completing payment"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create Trust section displaying four trust elements: '100% Secure Payment', 'Fast Response Support', 'Professional & Confidential Service', and 'Customer Satisfaction Focus'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Trust Section: * 100% Secure Payment * Fast Response Support * Professional & Confidential Service * Customer Satisfaction Focus"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Trust section displays all four trust elements",
+        "Each element is visually distinct and readable",
+        "Trust badges or icons accompany each element",
+        "Section is prominently placed on homepage"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build Contact section displaying business information: 'MEDIAFLUENT', owner name 'RAUNAK SINGH CHAUHAN', phone number '9580170632', email 'bs5452631@gmail.com', clickable WhatsApp button, and a contact form",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Display: MEDIAFLUENT RAUNAK SINGH CHAUHAN 9580170632 WhatsApp Button bs5452631@gmail.com Contact Form"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact section displays business name MEDIAFLUENT",
+        "Owner name RAUNAK SINGH CHAUHAN is displayed",
+        "Phone number 9580170632 is displayed and clickable",
+        "Email bs5452631@gmail.com is displayed and clickable",
+        "WhatsApp button links to WhatsApp chat with phone number",
+        "Contact form is functional and submits to backend"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create footer with copyright text '© 2026 [MEDIAFLUENT] All Rights Reserved.' and links to Privacy Policy and Terms pages",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Footer: © 2026 [MEDIAFLUENT] All Rights Reserved. Include Privacy Policy & Terms page."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Footer displays copyright text exactly as specified with year 2026",
+        "Privacy Policy link is present and functional",
+        "Terms page link is present and functional",
+        "Footer appears on all pages"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create Privacy Policy page with standard privacy policy content for a digital services business",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Include Privacy Policy & Terms page."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Privacy Policy page exists and is accessible from footer",
+        "Page contains relevant privacy policy content",
+        "Content is formatted and readable",
+        "Page follows same design theme as main site"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create Terms page with standard terms and conditions content for a digital services business",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Include Privacy Policy & Terms page."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Terms page exists and is accessible from footer",
+        "Page contains relevant terms and conditions content",
+        "Content is formatted and readable",
+        "Page follows same design theme as main site"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Ensure website is fully responsive and mobile-friendly across all device sizes",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Make the website mobile-friendly"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All sections adapt properly to mobile screens",
+        "Navigation is usable on mobile devices",
+        "Forms are easy to complete on mobile",
+        "Text is readable without zooming on mobile",
+        "Touch targets are appropriately sized"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Optimize website for fast loading performance and SEO best practices",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "fast-loading, and optimized for SEO"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Page load time is optimized",
+        "Images are optimized for web",
+        "Meta tags are properly configured for SEO",
+        "Semantic HTML is used throughout",
+        "Page titles and descriptions are SEO-friendly"
+      ]
+    }
+  ],
+  "constraints": [
+    "Business name must be MEDIAFLUENT throughout the site",
+    "Owner name must display as RAUNAK SINGH CHAUHAN",
+    "Phone number 9580170632 must be used for contact and WhatsApp",
+    "Email must be bs5452631@gmail.com",
+    "Copyright year must be 2026",
+    "Payment confirmation message must be exactly: 'Thank you for your payment. Our team will contact you shortly.'"
+  ],
+  "nonGoals": [
+    "Integration with third-party CRM systems",
+    "Advanced analytics or tracking beyond basic metrics",
+    "Multi-language support",
+    "User authentication or login system",
+    "Blog or content management system",
+    "Live chat integration beyond WhatsApp button"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Professional digital services hero background with abstract tech patterns in dark theme with gold accents (hero-background.dim_1920x1080.png)",
+      "MEDIAFLUENT business logo with modern, professional design incorporating dark and gold colors (mediafluent-logo.dim_400x400.png)",
+      "Security badge icon representing 100% secure payment in gold color (security-badge.dim_128x128.png)",
+      "Fast response support icon with modern design in gold color (fast-response-icon.dim_128x128.png)",
+      "Professional service icon with shield or certificate design in gold color (professional-icon.dim_128x128.png)",
+      "Customer satisfaction icon with star or checkmark design in gold color (satisfaction-icon.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Professional business website for MEDIAFLUENT - a digital services company specializing in YouTube revenue optimization and Content ID claim resolution services",
+  "architectural_notes": [
+    "Dark + Gold premium color theme for trust and professionalism",
+    "Lead generation focus with strategic CTA placement",
+    "Mobile-first responsive design approach",
+    "SEO optimization for digital services keywords",
+    "WhatsApp integration for instant customer support"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Professional digital services hero background with abstract tech patterns in dark theme with gold accents (hero-background.dim_1920x1080.png)\n- MEDIAFLUENT business logo with modern, professional design incorporating dark and gold colors (mediafluent-logo.dim_400x400.png)\n- Security badge icon representing 100% secure payment in gold color (security-badge.dim_128x128.png)\n- Fast response support icon with modern design in gold color (fast-response-icon.dim_128x128.png)\n- Professional service icon with shield or certificate design in gold color (professional-icon.dim_128x128.png)\n- Customer satisfaction icon with star or checkmark design in gold color (satisfaction-icon.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-homepage-hero-section-with-headline-grow-your-revenue-protect-your-content-scale-your-success-subheadline-we-help-youtubers-content-creators-businesses-increase-revenue-and-resolve-content-id-claims-professionally-and-two-cta-buttons-labeled-start-now-and-get-free-consultation",
+      "title": "Create homepage hero section with headline 'Grow Your Revenue. Protect Your Content. Scale Your Success.', subheadline 'We help YouTubers, content creators & businesses increase revenue and resolve Content ID claims professionally.', and two CTA buttons labeled 'Start Now' and 'Get Free Consultation'",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-dark-theme-with-gold-accent-colors-throughout-the-website-for-a-premium-professional-appearance",
+      "title": "Implement dark theme with gold accent colors throughout the website for a premium, professional appearance",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-services-section-displaying-two-service-categories-revenue-increasing-work-with-bullet-points-youtube-revenue-optimization-monetization-approval-help-seo-growth-strategy-channel-audit-cpm-rpm-boosting-strategy-and-content-id-claim-work-with-bullet-points-content-id-removal-copyright-claim-dispute-help-copyright-strike-guidance-monetization-recovery-fair-use-consultation",
+      "title": "Create Services section displaying two service categories: 'Revenue Increasing Work' with bullet points (YouTube revenue optimization, Monetization approval help, SEO & growth strategy, Channel audit, CPM & RPM boosting strategy) and 'Content ID Claim Work' with bullet points (Content ID removal, Copyright claim dispute help, Copyright strike guidance, Monetization recovery, Fair use consultation)",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-lead-collection-form-that-captures-name-phone-email-and-channel-link-fields-with-proper-validation",
+      "title": "Build lead collection form that captures Name, Phone, Email, and Channel Link fields with proper validation",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-payment-integration-that-displays-confirmation-message-thank-you-for-your-payment-our-team-will-contact-you-shortly-after-successful-payment",
+      "title": "Implement payment integration that displays confirmation message 'Thank you for your payment. Our team will contact you shortly.' after successful payment",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-trust-section-displaying-four-trust-elements-100-secure-payment-fast-response-support-professional-confidential-service-and-customer-satisfaction-focus",
+      "title": "Create Trust section displaying four trust elements: '100% Secure Payment', 'Fast Response Support', 'Professional & Confidential Service', and 'Customer Satisfaction Focus'",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-contact-section-displaying-business-information-mediafluent-owner-name-raunak-singh-chauhan-phone-number-9580170632-email-bs5452631-gmail-com-clickable-whatsapp-button-and-a-contact-form",
+      "title": "Build Contact section displaying business information: 'MEDIAFLUENT', owner name 'RAUNAK SINGH CHAUHAN', phone number '9580170632', email 'bs5452631@gmail.com', clickable WhatsApp button, and a contact form",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-footer-with-copyright-text-2026-mediafluent-all-rights-reserved-and-links-to-privacy-policy-and-terms-pages",
+      "title": "Create footer with copyright text '© 2026 [MEDIAFLUENT] All Rights Reserved.' and links to Privacy Policy and Terms pages",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-privacy-policy-page-with-standard-privacy-policy-content-for-a-digital-services-business",
+      "title": "Create Privacy Policy page with standard privacy policy content for a digital services business",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-terms-page-with-standard-terms-and-conditions-content-for-a-digital-services-business",
+      "title": "Create Terms page with standard terms and conditions content for a digital services business",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-website-is-fully-responsive-and-mobile-friendly-across-all-device-sizes",
+      "title": "Ensure website is fully responsive and mobile-friendly across all device sizes",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-optimize-website-for-fast-loading-performance-and-seo-best-practices",
+      "title": "Optimize website for fast loading performance and SEO best practices",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Homepage with hero section, dark + gold theme, headline, CTA buttons",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Lead collection form capturing Name, Phone, Email, Channel Link",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Services section showcasing Revenue Increasing Work and Content ID Claim services",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Payment integration with post-payment confirmation messaging",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Trust section with security badges and customer focus elements",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Contact section with business details, WhatsApp button, and contact form",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Footer with copyright, Privacy Policy and Terms pages",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Mobile-friendly, fast-loading, SEO-optimized implementation",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "MEDIAFLUENT",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

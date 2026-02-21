@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining routes for home, privacy policy, terms, payment success, and payment failure pages with Layout wrapper.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component with sticky header navigation, mobile menu, login/logout functionality, and footer, providing consistent structure across all pages.",
+  "frontend/src/components/Footer.tsx": "Footer component displaying copyright information, navigation links to privacy policy and terms pages, and Caffeine.ai attribution with UTM tracking.",
+  "frontend/src/components/HeroSection.tsx": "Hero section component with headline, subheadline, background image, and two CTA buttons for starting consultation and opening WhatsApp contact.",
+  "frontend/src/components/ServicesSection.tsx": "Services section displaying two service categories (Revenue Increasing Work and Content ID Claim Work) with feature lists in card layouts.",
+  "frontend/src/components/TrustSection.tsx": "Trust section showcasing four trust elements with icons, titles, and descriptions in a responsive grid layout.",
+  "frontend/src/components/ContactSection.tsx": "Contact section displaying business information (name, phone, email, WhatsApp) and integrating the LeadForm component for lead collection.",
+  "frontend/src/components/LeadForm.tsx": "Lead collection form with validation for name, phone, email, and channel link fields, requiring authentication before submission with success state handling.",
+  "frontend/src/components/PaymentSetup.tsx": "Admin component for configuring Stripe payment settings including secret key and allowed countries, with configuration status checking.",
+  "frontend/src/components/ProfileSetup.tsx": "Modal dialog component for first-time user profile setup, collecting name, email, and phone information after authentication.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for backend operations including user profile management, lead submission, and Stripe checkout session creation with proper error handling.",
+  "frontend/src/pages/Home.tsx": "Homepage component composing HeroSection, ServicesSection, TrustSection, ContactSection, and ProfileSetup components in order.",
+  "frontend/src/pages/PrivacyPolicy.tsx": "Privacy policy page with comprehensive privacy information including data collection, usage, sharing, security, and user rights sections.",
+  "frontend/src/pages/Terms.tsx": "Terms and conditions page with detailed terms covering service description, user responsibilities, payment terms, liability, and dispute resolution.",
+  "frontend/src/pages/PaymentSuccess.tsx": "Payment success page displaying confirmation message, next steps information, and navigation options after successful payment completion.",
+  "frontend/src/pages/PaymentFailure.tsx": "Payment failure page explaining payment was not completed, listing common failure reasons, and providing retry and support contact options.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining dark theme with gold accent colors, custom utility classes for gold colors, and smooth scrolling behavior.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with gold color palette, custom font family, and design tokens for dark + gold premium theme.",
+  "frontend/index.html": "HTML entry point with SEO meta tags, Open Graph tags, favicon, and dark mode class for MEDIAFLUENT business website."
+}

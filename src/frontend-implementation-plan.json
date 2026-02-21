@@ -1,0 +1,331 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "MEDIAFLUENT Digital Services Business Website - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create homepage hero section with headline, subheadline, and two CTA buttons",
+      "acceptanceCriteria": [
+        "Hero section displays headline exactly as specified",
+        "Subheadline appears below headline",
+        "Two CTA buttons are prominently displayed",
+        "Buttons are clickable and visually distinct"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create hero section component with headline 'Grow Your Revenue. Protect Your Content. Scale Your Success.', subheadline 'We help YouTubers, content creators & businesses increase revenue and resolve Content ID claims professionally.', and two CTA buttons labeled 'Start Now' and 'Get Free Consultation'. Wire the generated hero background image from frontend/public/assets/generated/hero-background.dim_1920x1080.png as the background. The 'Start Now' button should scroll to the lead form section, and 'Get Free Consultation' should open WhatsApp contact."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create the main homepage that imports and renders HeroSection, Services, Trust, and Contact components in order. This serves as the primary landing page for MEDIAFLUENT."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Home page component into the router at path '/' and add routes for /privacy-policy, /terms, /payment-success, and /payment-failure pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement dark theme with gold accent colors throughout the website",
+      "acceptanceCriteria": [
+        "Dark background colors applied to main sections",
+        "Gold accent color used for highlights, buttons, and important elements",
+        "Color scheme is consistent across all pages",
+        "Text contrast meets accessibility standards"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define dark theme color palette with dark backgrounds (e.g., #0a0a0a, #1a1a1a) and gold accent colors (e.g., #d4af37, #ffd700) as CSS custom properties. Apply base dark background and light text colors globally. Ensure text contrast meets WCAG AA standards."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom dark and gold colors matching the design system. Define colors like 'dark-primary', 'dark-secondary', 'gold-accent', 'gold-light' for consistent usage across components."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create Services section with Revenue Increasing Work and Content ID Claim Work categories",
+      "acceptanceCriteria": [
+        "Services section displays both service categories",
+        "All five bullet points appear under Revenue Increasing Work",
+        "All five bullet points appear under Content ID Claim Work",
+        "Services are presented in a visually organized layout"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "create",
+          "description": "Create services section component displaying two service categories: 'Revenue Increasing Work' with bullet points (YouTube revenue optimization, Monetization approval help, SEO & growth strategy, Channel audit, CPM & RPM boosting strategy) and 'Content ID Claim Work' with bullet points (Content ID removal, Copyright claim dispute help, Copyright strike guidance, Monetization recovery, Fair use consultation). Use card layout with dark backgrounds and gold accents."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build lead collection form with Name, Phone, Email, and Channel Link fields",
+      "acceptanceCriteria": [
+        "Form includes all four required fields: Name, Phone, Email, Channel Link",
+        "Form validates email format",
+        "Form validates phone number format",
+        "Form submission stores data in backend",
+        "User receives feedback on successful submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LeadForm.tsx",
+          "operation": "create",
+          "description": "Create lead collection form component with fields for Name, Phone, Email, and Channel Link. Implement frontend validation for email format and phone number format. On submission, call backend submitLead() method. Use the authorization component to ensure users are logged in before submitting. Display success message after successful submission. Style with dark theme and gold accents."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitLead.ts",
+          "operation": "create",
+          "description": "Create mutation hook for submitting lead data to backend using actor.submitLead(). Handle loading states, errors, and success responses. Return mutation result for UI feedback."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement payment integration with confirmation message after successful payment",
+      "acceptanceCriteria": [
+        "Payment flow is integrated into the website",
+        "After successful payment, confirmation message displays exactly as specified",
+        "Payment status is tracked in backend",
+        "User cannot proceed without completing payment"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PaymentSetup.tsx",
+          "operation": "create",
+          "description": "Use the stripe component to create payment setup component. Check if Stripe is configured using isStripeConfigured(). If not configured and user is admin, display admin panel to initialize Stripe with StripeConfiguration (secret key and allowed countries). Do not show payment setup when already configured. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateCheckoutSession.ts",
+          "operation": "create",
+          "description": "Use the stripe component to create checkout session hook. Implement mutation that calls actor.createCheckoutSession() with ShoppingItem[] array. Parse JSON response to extract CheckoutSession with id and url. Validate that url is non-empty before returning. If url is missing, throw error. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/PaymentButton.tsx",
+          "operation": "create",
+          "description": "Use the stripe component to create payment button component. Use useCreateCheckoutSession() hook. On click, create checkout session and redirect to Stripe using window.location.href = session.url (not router navigation). Validate session.url exists before redirect. If missing, display error and do not navigate. Show loading state during session creation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PaymentSuccess.tsx",
+          "operation": "create",
+          "description": "Use the stripe component to create payment success page displaying confirmation message exactly as specified: 'Thank you for your payment. Our team will contact you shortly.' Include MEDIAFLUENT branding and navigation back to homepage. Style with dark theme and gold accents. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PaymentFailure.tsx",
+          "operation": "create",
+          "description": "Use the stripe component to create payment failure page explaining payment was not completed. Provide option to retry payment or return to homepage. Style with dark theme and gold accents. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create Trust section with four trust elements",
+      "acceptanceCriteria": [
+        "Trust section displays all four trust elements",
+        "Each element is visually distinct and readable",
+        "Trust badges or icons accompany each element",
+        "Section is prominently placed on homepage"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TrustSection.tsx",
+          "operation": "create",
+          "description": "Create trust section component displaying four trust elements: '100% Secure Payment', 'Fast Response Support', 'Professional & Confidential Service', and 'Customer Satisfaction Focus'. Wire the generated trust badge icons from frontend/public/assets/generated/security-badge.dim_128x128.png, frontend/public/assets/generated/fast-response-icon.dim_128x128.png, frontend/public/assets/generated/professional-icon.dim_128x128.png, and frontend/public/assets/generated/satisfaction-icon.dim_128x128.png. Use grid or flex layout with dark backgrounds and gold icon accents."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Contact section with business information and contact form",
+      "acceptanceCriteria": [
+        "Contact section displays business name MEDIAFLUENT",
+        "Owner name RAUNAK SINGH CHAUHAN is displayed",
+        "Phone number 9580170632 is displayed and clickable",
+        "Email bs5452631@gmail.com is displayed and clickable",
+        "WhatsApp button links to WhatsApp chat with phone number",
+        "Contact form is functional and submits to backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ContactSection.tsx",
+          "operation": "create",
+          "description": "Create contact section component displaying business name 'MEDIAFLUENT', owner name 'RAUNAK SINGH CHAUHAN', phone number '9580170632' (clickable tel: link), email 'bs5452631@gmail.com' (clickable mailto: link), and WhatsApp button linking to https://wa.me/919580170632. Include the LeadForm component for contact form submission. Style with dark theme and gold accents."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create footer with copyright text and links to Privacy Policy and Terms pages",
+      "acceptanceCriteria": [
+        "Footer displays copyright text exactly as specified with year 2026",
+        "Privacy Policy link is present and functional",
+        "Terms page link is present and functional",
+        "Footer appears on all pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "create",
+          "description": "Create footer component displaying copyright text '© 2026 MEDIAFLUENT All Rights Reserved.' with router links to /privacy-policy and /terms pages. Style with dark background and gold accents for links. Include MEDIAFLUENT logo from frontend/public/assets/generated/mediafluent-logo.dim_400x400.png."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout wrapper component that includes navigation header with MEDIAFLUENT logo from frontend/public/assets/generated/mediafluent-logo.dim_400x400.png and login button, main content outlet, and Footer component. This ensures footer appears on all pages."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent navigation and footer across all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create Privacy Policy page with standard privacy policy content",
+      "acceptanceCriteria": [
+        "Privacy Policy page exists and is accessible from footer",
+        "Page contains relevant privacy policy content",
+        "Content is formatted and readable",
+        "Page follows same design theme as main site"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PrivacyPolicy.tsx",
+          "operation": "create",
+          "description": "Create privacy policy page component with standard privacy policy content for digital services business (data collection, usage, storage, third-party services, user rights). Style with dark theme and gold accents. Include MEDIAFLUENT branding and contact information (bs5452631@gmail.com, RAUNAK SINGH CHAUHAN)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create Terms page with standard terms and conditions content",
+      "acceptanceCriteria": [
+        "Terms page exists and is accessible from footer",
+        "Page contains relevant terms and conditions content",
+        "Content is formatted and readable",
+        "Page follows same design theme as main site"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Terms.tsx",
+          "operation": "create",
+          "description": "Create terms page component with standard terms and conditions content for digital services business (service description, payment terms, user responsibilities, liability limitations, dispute resolution). Style with dark theme and gold accents. Include MEDIAFLUENT branding and contact information."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Ensure website is fully responsive and mobile-friendly",
+      "acceptanceCriteria": [
+        "All sections adapt properly to mobile screens",
+        "Navigation is usable on mobile devices",
+        "Forms are easy to complete on mobile",
+        "Text is readable without zooming on mobile",
+        "Touch targets are appropriately sized"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Add responsive design using Tailwind breakpoints (sm:, md:, lg:) for hero section. Ensure headline scales appropriately, buttons stack on mobile, and background image is optimized for mobile viewports."
+        },
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Implement responsive grid layout that stacks service cards vertically on mobile (grid-cols-1) and displays side-by-side on larger screens (md:grid-cols-2). Ensure bullet points are readable on small screens."
+        },
+        {
+          "path": "frontend/src/components/TrustSection.tsx",
+          "operation": "modify",
+          "description": "Implement responsive grid that displays trust elements in 2x2 grid on mobile (grid-cols-2) and 4 columns on desktop (md:grid-cols-4). Ensure icons and text scale appropriately."
+        },
+        {
+          "path": "frontend/src/components/ContactSection.tsx",
+          "operation": "modify",
+          "description": "Add responsive layout that stacks contact information and form vertically on mobile and displays side-by-side on larger screens. Ensure touch targets for phone, email, and WhatsApp buttons are at least 44x44px for mobile usability."
+        },
+        {
+          "path": "frontend/src/components/LeadForm.tsx",
+          "operation": "modify",
+          "description": "Optimize form inputs for mobile with appropriate input types (type='email', type='tel'), proper spacing between fields, and large enough touch targets for submit button. Ensure form validation messages are visible on mobile."
+        },
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Implement responsive footer layout that stacks elements vertically on mobile and displays horizontally on desktop. Ensure links have adequate spacing for touch interaction."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Add responsive navigation that converts to mobile menu (hamburger) on small screens. Ensure logo scales appropriately and login button remains accessible on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Optimize website for fast loading performance and SEO best practices",
+      "acceptanceCriteria": [
+        "Page load time is optimized",
+        "Images are optimized for web",
+        "Meta tags are properly configured for SEO",
+        "Semantic HTML is used throughout",
+        "Page titles and descriptions are SEO-friendly"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add SEO meta tags including title 'MEDIAFLUENT - Grow Your Revenue & Protect Your Content', description, keywords (YouTube revenue, Content ID claims, monetization, content creators), Open Graph tags, and favicon reference. Ensure charset and viewport meta tags are present."
+        },
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Use semantic HTML (header, h1, h2, nav) for hero section. Implement lazy loading for background image using loading='lazy'. Add alt text to logo image. Use picture element with multiple sources if needed for responsive images."
+        },
+        {
+          "path": "frontend/src/components/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Use semantic HTML (section, article, h2, h3, ul, li) for services content. Ensure heading hierarchy is correct for SEO."
+        },
+        {
+          "path": "frontend/src/components/TrustSection.tsx",
+          "operation": "modify",
+          "description": "Use semantic HTML (section, figure, figcaption) for trust elements. Add descriptive alt text to trust badge icons: 'Secure Payment Badge', 'Fast Response Icon', 'Professional Service Icon', 'Customer Satisfaction Icon'. Implement lazy loading for icon images."
+        },
+        {
+          "path": "frontend/src/components/ContactSection.tsx",
+          "operation": "modify",
+          "description": "Use semantic HTML (section, address, form) for contact section. Add structured data (JSON-LD) for business contact information including name 'MEDIAFLUENT', owner 'RAUNAK SINGH CHAUHAN', phone, and email."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Use semantic HTML (main, section) for page structure. Set page title dynamically using document.title or helmet library. Implement proper heading hierarchy starting with h1 in hero section."
+        },
+        {
+          "path": "frontend/src/pages/PrivacyPolicy.tsx",
+          "operation": "modify",
+          "description": "Set page title to 'Privacy Policy - MEDIAFLUENT'. Use semantic HTML (main, article, section, h1, h2) for content structure."
+        },
+        {
+          "path": "frontend/src/pages/Terms.tsx",
+          "operation": "modify",
+          "description": "Set page title to 'Terms & Conditions - MEDIAFLUENT'. Use semantic HTML (main, article, section, h1, h2) for content structure."
+        }
+      ]
+    }
+  ]
+}
